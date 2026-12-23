@@ -66,6 +66,10 @@ function longestPalindrome(buf: Buffer, start: number, n: number): number {
     }
   }
 
+  // Even lengths cannot beat an odd result that already reaches the
+  // longest even length this line could hold.
+  if (best >= (n % 2 ? n - 1 : n)) return best;
+
   // Even lengths, same idea with the centre between i-1 and i.
   l = 0;
   r = -1;
